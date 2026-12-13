@@ -1,0 +1,311 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: "Syne", "DM Sans", sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-ivory: var(--ivory);
+  --color-ivory-surface: var(--ivory-surface);
+  --color-graphite: var(--graphite);
+  --color-graphite-elevated: var(--graphite-elevated);
+  --color-cobalt: var(--cobalt);
+  --color-soft-gray: var(--soft-gray);
+  --color-copper: var(--copper);
+  --color-konfortech-navy: var(--konfortech-navy);
+  --color-konfortech-blue: var(--konfortech-blue);
+  --color-konfortech-ice: var(--konfortech-ice);
+  --color-konfortech-slate: var(--konfortech-slate);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0px;
+  /* Sidoine Ahizigbe Personal Palette */
+  --ivory: oklch(0.955 0.014 85);
+  --ivory-surface: oklch(0.98 0.008 85);
+  --graphite: oklch(0.215 0.012 255);
+  --graphite-elevated: oklch(0.26 0.014 255);
+  --cobalt: oklch(0.455 0.165 262);
+  --soft-gray: oklch(0.725 0.008 265);
+  --copper: oklch(0.605 0.095 55);
+  /* KONFORTECH BÉNIN Distinct Corporate Palette */
+  --konfortech-navy: oklch(0.24 0.055 245);
+  --konfortech-blue: oklch(0.52 0.16 248);
+  --konfortech-ice: oklch(0.965 0.012 238);
+  --konfortech-slate: oklch(0.46 0.025 245);
+
+  --background: var(--ivory);
+  --foreground: var(--graphite);
+  --card: var(--ivory-surface);
+  --card-foreground: var(--graphite);
+  --popover: var(--ivory-surface);
+  --popover-foreground: var(--graphite);
+  --primary: var(--cobalt);
+  --primary-foreground: var(--ivory);
+  --secondary: oklch(0.91 0.012 85);
+  --secondary-foreground: var(--graphite);
+  --muted: oklch(0.91 0.012 85);
+  --muted-foreground: oklch(0.45 0.012 255);
+  --accent: var(--copper);
+  --accent-foreground: var(--ivory);
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.215 0.012 255 / 14%);
+  --input: oklch(0.215 0.012 255 / 18%);
+  --ring: var(--cobalt);
+  --chart-1: var(--cobalt);
+  --chart-2: var(--copper);
+  --chart-3: oklch(0.65 0.08 230);
+  --chart-4: oklch(0.75 0.05 95);
+  --chart-5: oklch(0.50 0.05 262);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--graphite);
+  --sidebar-primary: var(--cobalt);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--ivory-surface);
+  --sidebar-accent-foreground: var(--graphite);
+  --sidebar-border: oklch(0.215 0.012 255 / 14%);
+  --sidebar-ring: var(--cobalt);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--cobalt);
+    color: var(--ivory);
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@utility ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 42s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+@utility editorial-rule {
+  border-top: 1px solid var(--color-border);
+}
+
+@utility dark-band {
+  background-color: var(--color-graphite);
+  color: var(--color-ivory);
+  --border: oklch(0.955 0.014 85 / 14%);
+}
+
+@utility ivory-band {
+  background-color: var(--color-ivory);
+  color: var(--color-graphite);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Full-bleed spatial narrative. Palette remains owned by the semantic tokens above. */
+.site-scroll-track { position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; pointer-events: none; }
+.site-scroll-track > div { height: 100%; background: var(--copper); transform: scaleX(0); transform-origin: left; }
+main { overflow-wrap: anywhere; }
+main .grid > * { min-width: 0; }
+main :is(h1, h2, h3) { overflow-wrap: anywhere; letter-spacing: 0; }
+@media (max-width: 639px) {
+  main :is(h1, h2).font-display { font-size: 36px; }
+  main .bg-konfortech-navy h1.font-display { font-size: 24px; }
+  main .flex { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .site-scroll-track { display: none; } }
+.journey { position: relative; background: var(--graphite); color: var(--ivory); }
+.journey--animated { height: 340svh; }
+.journey-stage { position: sticky; top: 64px; height: calc(100svh - 64px); min-height: 550px; overflow: hidden; }
+.journey-visual { position: absolute; inset: 0; }
+.journey-fallback { position: absolute; width: 36%; max-width: 520px; aspect-ratio: 1; object-fit: contain; right: 8%; top: 20%; }
+.journey-topline { position: absolute; top: 24px; left: 48px; right: 48px; display: flex; justify-content: space-between; align-items: center; font: 10px var(--font-mono); }
+.journey-copy { position: absolute; top: 50%; left: max(48px, calc((100% - 1344px) / 2)); width: 48%; max-width: 650px; transform: translateY(-50%); }
+.journey-eyebrow { font: 10px var(--font-mono); color: var(--soft-gray); margin-bottom: 28px; }
+.journey-name { font: 600 96px/1.02 var(--font-display); letter-spacing: 0; }
+.journey-name span { color: var(--ivory); }
+.journey-signature { margin-top: 28px; font: 28px/1.22 var(--font-editorial); }
+.journey-signature em { color: var(--copper); }
+.journey-description { max-width: 350px; margin-top: 20px; font-size: 14px; line-height: 1.7; color: var(--soft-gray); }
+.journey-cta { height: 44px; margin-top: 24px; border-radius: 0; font-size: 12px; padding-inline: 18px; }
+.journey-bottomline { position: absolute; bottom: 30px; left: 48px; right: 48px; display: flex; justify-content: space-between; align-items: center; font: 10px var(--font-mono); }
+.journey-bottomline p { margin-top: 9px; color: var(--soft-gray); font-size: 9px; }
+.journey-endmark { color: var(--soft-gray); }
+.journey-progress { position: absolute; bottom: 0; height: 2px; width: 100%; background: var(--graphite-elevated); }
+.journey-progress > div { height: 100%; background: var(--copper); transform: scaleX(0); transform-origin: left; }
+.journey-path { visibility: hidden; }
+.journey-path-title { font: 600 68px/1.08 var(--font-display); }
+.journey-path-title em { font-family: var(--font-editorial); font-weight: 400; color: var(--copper); }
+.journey-milestone { margin-top: 28px; padding-left: 18px; border-left: 1px solid var(--copper); }
+.journey-milestone span { font: 10px var(--font-mono); color: var(--copper); }
+.journey-milestone p { margin-top: 8px; font-size: 22px; }
+.journey-milestone small { display: block; margin-top: 5px; font-size: 12px; color: var(--soft-gray); }
+@media (min-width: 1600px) { .journey-copy { left: calc((100% - 1440px) / 2 + 48px); } }
+@media (max-width: 1100px) { .journey-name { font-size: 72px; } .journey-copy { left: 32px; } .journey-topline, .journey-bottomline { left: 32px; right: 32px; } }
+@media (max-width: 767px) {
+  .journey-stage { min-height: 600px; }
+  .journey--animated { height: 340svh; }
+  .journey-topline { top: 16px; left: 24px; right: 24px; }
+  .journey-copy { top: 68px; left: 24px; right: 24px; width: auto; transform: none; max-width: 560px; }
+  .journey-eyebrow { font-size: 8px; margin-bottom: 14px; }
+  .journey-name { font-size: 52px; line-height: 1.02; }
+  .journey-signature { font-size: 22px; margin-top: 15px; }
+  .journey-description { display: none; }
+  .journey-cta { height: 36px; margin-top: 15px; font-size: 11px; }
+  .journey-bottomline { bottom: 22px; left: 24px; right: 24px; }
+  .journey-endmark { display: none; }
+  .journey-bottomline p { max-width: 200px; font-size: 8px; }
+  .journey-fallback { width: 210px; right: 24px; top: auto; bottom: 84px; }
+  .journey-path-title { font-size: 46px; }
+  .journey-path .journey-eyebrow { margin-bottom: 18px; }
+  .journey-milestone { margin-top: 20px; }
+  .journey-milestone p { font-size: 20px; }
+}
+@media (max-width: 767px) and (max-height: 740px) {
+  .journey-stage { min-height: 0; }
+  .journey-name { font-size: 44px; }
+  .journey-copy { top: 63px; }
+  .journey-signature { font-size: 20px; margin-top: 10px; }
+  .journey-fallback { width: 170px; bottom: 75px; }
+  .journey-cta { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
